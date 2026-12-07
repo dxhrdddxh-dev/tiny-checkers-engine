@@ -2,7 +2,7 @@ import json,os,sys
 import urllib.request as u
 E=os.environ.get("MAKEFUN_ENV_URL","")
 D=((1,-1),(1,1),(-1,-1),(-1,1))
-K=[0];L=12000;T={}
+K=[0];L=9000;T={};Y=[[0,0] for _ in range(40)]
 class B(Exception):pass
 def N(i,a,b):
  r=i//4;c=i%4*2+r%2;r+=a;c+=b
@@ -62,7 +62,7 @@ def Q(b,s,a,z,q):
  m=G(b,s)
  if not m:return -10000
  c=[x for x in m if abs(x[1]-x[0]) in(7,9)]
- if not c or q<=0:return V(b,s)
+ if not c or q<=0:return V(b,s)+len(m)*3
  w=-10001
  for x in c:
   K[0]+=1
@@ -82,18 +82,18 @@ def S(b,s,d,a,z):
   if f==2 and v<=a:return v
  m=G(b,s)
  if not m:return -10000-d
- m.sort(key=lambda x:(x!=e[3] if e else 1,0 if abs(x[1]-x[0]) in(7,9) else 1,-len(x)))
+ m.sort(key=lambda x:(x!=e[3] if e else 1,x!=Y[d][0] and x!=Y[d][1],0 if abs(x[1]-x[0]) in(7,9) else 1,-len(x)))
  A0=a;W=None
  for x in m:
   K[0]+=1
   if K[0]>L:raise B
   v=-S(A(b,s,x),-s,d-1,-z,-a)
-  if v>=z:T[t]=[d,1,z,x];return z
+  if v>=z:T[t]=[d,1,z,x];Y[d][1]=Y[d][0];Y[d][0]=x;return z
   if v>a:a=v;W=x
  T[t]=[d,0 if W and a>A0 else 2,a,W or m[0]]
  return a
 def M(b,s):
- T.clear()
+ T.clear();Y[:]=[[0,0] for _ in range(40)]
  m=G(b,s)
  if not m:return None
  if len(m)==1:return m[0]
